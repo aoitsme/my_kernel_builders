@@ -52,7 +52,9 @@ jobs:
       run: |
         cd $KERNEL_DIR
         git clone --depth=1 -b master "$ANYKERNEL_URL" AnyKernel3
+        cd AnyKernel3
         wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/anykernel/"$CODENAME".sh
+        mv"$CODENAME".sh anykernel.sh
         echo "ANYKERNEL_DIR=$KERNEL_DIR/AnyKernel3" >> $GITHUB_ENV
 
     - name: Clone clang
