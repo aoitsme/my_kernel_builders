@@ -44,7 +44,7 @@ jobs:
       run: |
         git clone --depth=1 "$KERNEL_URL" -b "$KERNEL_BRANCH" kernel
         cd kernel
-        wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
+        wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/patch/0001-bakasu-manual-hooks.patch
         patch -p1 <0001-bakasu-manual-hooks.patch
         echo "KERNEL_DIR=$(pwd)" >> $GITHUB_ENV
 
@@ -125,7 +125,7 @@ jobs:
         KERNEL_IMAGE=$KERNEL_IMAGE_DIR/Image.gz-dtb
         CONFIG_NAME="tama_${CODENAME}_defconfig"
         KERNEL_COMMIT_ID=$(git rev-parse --short=7 HEAD)
-        ZIP_NAME="${KERNEL_VER}_${CODENAME}-SUKISU-$(date +%Y%m%d)-${KERNEL_COMMIT_ID}.zip"
+        ZIP_NAME="${KERNEL_VER}_${CODENAME}-BAKASU-$(date +%Y%m%d)-${KERNEL_COMMIT_ID}.zip"
         echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
         echo "LOG_FILE=$LOG_FILE" >> $GITHUB_ENV
 
