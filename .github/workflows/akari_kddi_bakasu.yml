@@ -44,7 +44,7 @@ jobs:
       run: |
         git clone --depth=1 "$KERNEL_URL" -b "$KERNEL_BRANCH" kernel
         cd kernel
-        wget https://raw.githubusercontent.com/aoitsme/kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
+        wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
         patch -p1 <0001-bakasu-manual-hooks.patch
         echo "KERNEL_DIR=$(pwd)" >> $GITHUB_ENV
 
@@ -52,7 +52,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         git clone --depth=1 -b master "$ANYKERNEL_URL" AnyKernel3
-        wget https://raw.githubusercontent.com/aoitsme/kernel_builders/refs/heads/main/anykernel/"$CODENAME".sh
+        wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/anykernel/"$CODENAME".sh
         echo "ANYKERNEL_DIR=$KERNEL_DIR/AnyKernel3" >> $GITHUB_ENV
 
     - name: Clone clang
