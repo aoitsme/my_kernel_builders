@@ -5,16 +5,16 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     env:
       CODENAME: akari_kddi
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: Starfield
+      KERNEL_VER: Stargate
       KERNEL_BRANCH: stargate
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
-      ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
+      ANYKERNEL_URL: https://github.com/osm0sis/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
       KSU_URL: https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh
@@ -44,7 +44,7 @@ jobs:
       run: |
         git clone --depth=1 "$KERNEL_URL" -b "$KERNEL_BRANCH" kernel
         cd kernel
-        wget https://raw.githubusercontent.com/kanonify01/kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
+        wget https://raw.githubusercontent.com/aoitsme/kernel_builders/refs/heads/main/0001-bakasu-manual-hooks.patch
         patch -p1 <0001-bakasu-manual-hooks.patch
         echo "KERNEL_DIR=$(pwd)" >> $GITHUB_ENV
 
@@ -52,6 +52,7 @@ jobs:
       run: |
         cd $KERNEL_DIR
         git clone --depth=1 -b master "$ANYKERNEL_URL" AnyKernel3
+        wget https://raw.githubusercontent.com/aoitsme/kernel_builders/refs/heads/main/anykernel/"$CODENAME".sh
         echo "ANYKERNEL_DIR=$KERNEL_DIR/AnyKernel3" >> $GITHUB_ENV
 
     - name: Clone clang
