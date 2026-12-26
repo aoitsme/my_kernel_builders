@@ -11,7 +11,7 @@ jobs:
       CODENAME: akari_kddi
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      KERNEL_VER: wip
+      KERNEL_VER: Stargate-v1.5rc2
       KERNEL_BRANCH: wip
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
       ANYKERNEL_URL: https://github.com/osm0sis/AnyKernel3
