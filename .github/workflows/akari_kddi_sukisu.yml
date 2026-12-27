@@ -14,7 +14,7 @@ jobs:
       KERNEL_VER: Starfield
       KERNEL_BRANCH: staging
       KERNEL_URL: https://github.com/aoitsme/stargate_kernel_sony_tama
-      ANYKERNEL_URL: https://github.com/kanonify01/AnyKernel3
+      ANYKERNEL_URL: https://github.com/osm0sis/AnyKernel3
       CLANG_URL: https://gitlab.com/kei-space/clang/r547379.git
       CLANG_BRANCH: master
       KSU_URL: https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh
@@ -50,6 +50,9 @@ jobs:
       run: |
         cd $KERNEL_DIR
         git clone --depth=1 -b master "$ANYKERNEL_URL" AnyKernel3
+        cd AnyKernel3
+        wget https://raw.githubusercontent.com/aoitsme/my_kernel_builders/refs/heads/main/anykernel/"$CODENAME".sh
+        mv -f "$CODENAME".sh anykernel.sh
         echo "ANYKERNEL_DIR=$KERNEL_DIR/AnyKernel3" >> $GITHUB_ENV
 
     - name: Clone clang
